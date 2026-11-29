@@ -17,6 +17,37 @@ export function wantsMarkdown(accept = '') {
   return markdown > 0 && markdown >= quality(['text/html', 'text/*', '*/*']);
 }
 
+// Only declare UTF-8 for media types whose site-generated content uses it.
+const utf8MediaTypes = new Set([
+  'text/html',
+  'text/plain',
+  'text/markdown',
+  'text/css',
+  'text/javascript',
+  'text/csv',
+  'text/xml',
+  'application/xml',
+  'application/xhtml+xml',
+  'application/rss+xml',
+  'application/atom+xml',
+  'image/svg+xml',
+]);
+
+function withUtf8Charset(response) {
+  const contentType = response.headers.get('Content-Type');
+  if (!contentType || /;\s*charset\s*=/i.test(contentType) ||
+      !utf8MediaTypes.has(contentType.split(';', 1)[0].trim().toLowerCase())) {
+    return response;
+  }
+  const headers = new Headers(response.headers);
+  headers.set('Content-Type', contentType + '; charset=utf-8');
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
+}
+
 function withVary(response) {
   const headers = new Headers(response.headers);
   const vary = (headers.get('Vary') || '').split(',').map((value) => value.trim());
@@ -32,7 +63,7 @@ function withVary(response) {
 
 function withMarkdownHeaders(response) {
   const headers = new Headers(response.headers);
-  headers.set('Content-Type', 'text/markdown; charset=utf-8');
+  headers.set('Content-Type', 'text/markdown');
   // Do not let shared caches reuse a Markdown representation as HTML.
   headers.set('Cache-Control', 'no-store');
   return new Response(response.body, {
@@ -95,12 +126,12 @@ export default {
     // Markdown is an opt-in representation; HTML and static assets are the default.
     if (negotiable && wantsMarkdown(request.headers.get('Accept') || '')) {
       const { markdown, fallback } = await tryMarkdownResponse(request, env);
-      if (markdown) return markdown;
+      if (markdown) return withUtf8Charset(markdown);
       response = fallback;
     }
 
     // Reuse the original response if Markdown was unavailable.
     response ??= await env.ASSETS.fetch(request);
-    return negotiable ? withVary(response) : response;
+    return withUtf8Charset(negotiable ? withVary(response) : response);
   },
 };
