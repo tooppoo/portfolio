@@ -48,41 +48,41 @@ export default {
     const page = url.pathname === '/' || url.pathname === '/index.html' ||
       url.pathname === '/articles' || url.pathname === '/articles.html' ||
       url.pathname.startsWith('/articles/');
-    if (!page || !['GET', 'HEAD'].includes(request.method)) {
-      return env.ASSETS.fetch(request);
+    const negotiable = page && ['GET', 'HEAD'].includes(request.method);
+    let response;
+
+    // Markdown is an opt-in representation; HTML and static assets are the default.
+    if (negotiable && wantsMarkdown(request.headers.get('Accept') || '')) {
+      // Check the original URL first, preserving asset routing, redirects and 404s.
+      // Conditional and range headers for one representation must not select another.
+      const assetHeaders = new Headers(request.headers);
+      for (const name of ['If-Match', 'If-None-Match', 'If-Modified-Since',
+        'If-Unmodified-Since', 'If-Range', 'Range']) assetHeaders.delete(name);
+      assetHeaders.set('Accept', 'text/html');
+      response = await env.ASSETS.fetch(new Request(request, {
+        headers: assetHeaders,
+        redirect: 'manual',
+      }));
+
+      if (response.status === 200 && response.headers.get('Content-Type')?.toLowerCase().startsWith('text/html')) {
+        url.pathname = markdownPath(url.pathname);
+        url.search = '';
+        assetHeaders.set('Accept', 'text/markdown');
+        const markdown = await env.ASSETS.fetch(new Request(url, {
+          method: request.method,
+          headers: assetHeaders,
+          redirect: 'manual',
+        }));
+        if (markdown.status === 200) {
+          await response.body?.cancel();
+          return withVary(markdown, true);
+        }
+        await markdown.body?.cancel();
+      }
     }
 
-    if (!wantsMarkdown(request.headers.get('Accept') || '')) {
-      return withVary(await env.ASSETS.fetch(request));
-    }
-
-    // Check the original URL first, preserving asset routing, redirects and 404s.
-    // Conditional and range headers for one representation must not select another.
-    const assetHeaders = new Headers(request.headers);
-    for (const name of ['If-Match', 'If-None-Match', 'If-Modified-Since',
-      'If-Unmodified-Since', 'If-Range', 'Range']) assetHeaders.delete(name);
-    assetHeaders.set('Accept', 'text/html');
-    const html = await env.ASSETS.fetch(new Request(request, {
-      headers: assetHeaders,
-      redirect: 'manual',
-    }));
-    if (html.status !== 200 || !html.headers.get('Content-Type')?.toLowerCase().startsWith('text/html')) {
-      return withVary(html);
-    }
-
-    url.pathname = markdownPath(url.pathname);
-    url.search = '';
-    assetHeaders.set('Accept', 'text/markdown');
-    const markdown = await env.ASSETS.fetch(new Request(url, {
-      method: request.method,
-      headers: assetHeaders,
-      redirect: 'manual',
-    }));
-    if (markdown.status !== 200) {
-      await markdown.body?.cancel();
-      return withVary(html);
-    }
-    await html.body?.cancel();
-    return withVary(markdown, true);
+    // Reuse the original response if Markdown was unavailable.
+    response ??= await env.ASSETS.fetch(request);
+    return negotiable ? withVary(response) : response;
   },
 };
