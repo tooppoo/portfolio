@@ -4,3 +4,31 @@
 # Keep the HTTP policy consistent with robots.txt.
 /*
   Content-Signal: ai-train=no, search=yes, ai-input=yes
+
+# Site-generated text assets are UTF-8. Preserve media types by extension.
+/*.txt
+  Content-Type: text/plain; charset=utf-8
+
+/*.md
+  Content-Type: text/markdown; charset=utf-8
+
+/*.html
+  Content-Type: text/html; charset=utf-8
+
+/*.css
+  Content-Type: text/css; charset=utf-8
+
+/*.js
+  Content-Type: text/javascript; charset=utf-8
+
+/*.mjs
+  Content-Type: text/javascript; charset=utf-8
+
+/*.xml
+  Content-Type: application/xml; charset=utf-8
+
+/*.svg
+  Content-Type: image/svg+xml; charset=utf-8
+
+/*.csv
+  Content-Type: text/csv; charset=utf-8
