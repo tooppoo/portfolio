@@ -1,0 +1,3 @@
+# Keep the HTTP policy consistent with robots.txt.
+/*
+  Content-Signal: ai-train=no, search=yes, ai-input=yes
