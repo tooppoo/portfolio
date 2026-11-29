@@ -16,7 +16,8 @@
 		"astro": "astro",
 		"deploy": "astro build && wrangler deploy",
 		"cf-typegen": "wrangler types",
-		"md:lint": "markdownlint-cli2"
+		"md:lint": "markdownlint-cli2",
+		"test": "node --test"
 	},
 	"dependencies": {
 		"@astrojs/mdx": "4.3.14",
@@ -28,11 +29,14 @@
 	"devDependencies": {
 		"@astrojs/tailwind": "6.0.2",
 		"@tailwindcss/typography": "0.5.19",
+		"@mixmark-io/domino": "2.2.0",
 		"@types/node": "24.10.8",
 		"markdownlint-cli2": "0.20.0",
 		"markdownlint-cli2-formatter-pretty": "0.0.9",
 		"sharp": "0.34.5",
 		"tailwindcss": "3.4.19",
+		"turndown": "7.2.4",
+		"turndown-plugin-gfm": "1.0.2",
 		"wrangler": "4.59.1"
 	},
 	"license": "CC-BY-ND-4.0"
