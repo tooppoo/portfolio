@@ -1,0 +1,20 @@
+# Philomagi.dev
+
+> WebプログラマーのPhilomagiが、ソフトウェア、哲学、ゲームに関する個人的な論考や活動を公開するサイト。
+
+## サイト内コンテンツ
+
+- [トップページ](https://philomagi.dev/): 著者のプロフィールと活動・成果物の一覧。
+- [記事一覧](https://philomagi.dev/articles): ゲーム、哲学、ソフトウェアなどに関する論考。
+
+## アーマードコア関連の活動
+
+- [AC6 ASSEMBLE TOOL](https://ac6-assemble-tool.philomagi.dev/): アーマードコア6のアセンブル作成支援ツール。
+- [ARMOREDCORE EXTREME MERCENARIES](https://armoredcore-extreme-mercenaries.philomagi.dev/): アーマードコアシリーズのオフラインやりこみ専門コミュニティ。
+
+## 技術関連の活動
+
+- [GitHub](https://github.com/tooppoo): プログラミング関連のコードリポジトリ。
+- [SpeakerDeck](https://speakerdeck.com/tooppoo): 技術カンファレンス等の発表資料。
+- [Zenn](https://zenn.dev/philomagi): 技術記事。
+- [Qiita](https://qiita.com/Philomagi): 技術記事。
