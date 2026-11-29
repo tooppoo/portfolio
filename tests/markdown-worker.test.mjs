@@ -35,6 +35,8 @@ test('HTML remains the default, and Vary is merged', async () => {
   const result = await worker.fetch(new Request('https://example.com/'), env);
   assert.equal(await result.text(), '<h1>HTML</h1>');
   assert.equal(result.headers.get('Vary'), 'Origin, Accept');
+  assert.equal(result.headers.get('Content-Type'), 'text/html');
+  assert.equal(result.headers.get('Cache-Control'), null);
   assert.deepEqual(calls, [['/', 'GET']]);
 });
 
@@ -59,4 +61,16 @@ test('HEAD, redirects, 404s, assets and missing representations preserve normal 
   assert.equal((await worker.fetch(request('/articles/missing/'), env)).status, 404);
   assert.equal((await worker.fetch(request('/favicon.svg'), env)).headers.get('Content-Type'), 'image/svg+xml');
   assert.equal(await (await worker.fetch(request('/articles/fallback/'), env)).text(), '<h1>HTML</h1>');
+});
+
+test('Markdown fallback reuses HTML and does not apply Markdown headers', async () => {
+  const { env, calls } = fixture();
+  const result = await worker.fetch(new Request('https://example.com/articles/fallback/', {
+    headers: { Accept: 'text/markdown' },
+  }), env);
+  assert.equal(await result.text(), '<h1>HTML</h1>');
+  assert.equal(result.headers.get('Content-Type'), 'text/html');
+  assert.equal(result.headers.get('Cache-Control'), null);
+  assert.equal(result.headers.get('Vary'), 'Origin, Accept');
+  assert.deepEqual(calls, [['/articles/fallback/', 'GET'], ['/_markdown/articles/fallback/index.md', 'GET']]);
 });

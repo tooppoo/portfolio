@@ -17,16 +17,11 @@ export function wantsMarkdown(accept = '') {
   return markdown > 0 && markdown >= quality(['text/html', 'text/*', '*/*']);
 }
 
-function withVary(response, markdown = false) {
+function withVary(response) {
   const headers = new Headers(response.headers);
   const vary = (headers.get('Vary') || '').split(',').map((value) => value.trim());
   if (!vary.some((value) => value === '*' || value.toLowerCase() === 'accept')) {
     headers.append('Vary', 'Accept');
-  }
-  if (markdown) {
-    headers.set('Content-Type', 'text/markdown; charset=utf-8');
-    // Do not let shared caches reuse a Markdown representation as HTML.
-    headers.set('Cache-Control', 'no-store');
   }
   return new Response(response.body, {
     status: response.status,
@@ -35,11 +30,53 @@ function withVary(response, markdown = false) {
   });
 }
 
+function withMarkdownHeaders(response) {
+  const result = withVary(response);
+  result.headers.set('Content-Type', 'text/markdown; charset=utf-8');
+  // Do not let shared caches reuse a Markdown representation as HTML.
+  result.headers.set('Cache-Control', 'no-store');
+  return result;
+}
+
 function markdownPath(pathname) {
   if (pathname.endsWith('.html')) {
     return '/_markdown' + pathname.replace(/\.html$/, '.md');
   }
   return '/_markdown' + pathname.replace(/\/$/, '') + '/index.md';
+}
+
+async function tryMarkdownResponse(request, env) {
+  // Check the original URL first, preserving asset routing, redirects and 404s.
+  // Conditional and range headers for one representation must not select another.
+  const assetHeaders = new Headers(request.headers);
+  for (const name of ['If-Match', 'If-None-Match', 'If-Modified-Since',
+    'If-Unmodified-Since', 'If-Range', 'Range']) assetHeaders.delete(name);
+  assetHeaders.set('Accept', 'text/html');
+  const html = await env.ASSETS.fetch(new Request(request, {
+    headers: assetHeaders,
+    redirect: 'manual',
+  }));
+
+  if (html.status !== 200 || !html.headers.get('Content-Type')?.toLowerCase().startsWith('text/html')) {
+    return { fallback: html };
+  }
+
+  const url = new URL(request.url);
+  url.pathname = markdownPath(url.pathname);
+  url.search = '';
+  assetHeaders.set('Accept', 'text/markdown');
+  const markdown = await env.ASSETS.fetch(new Request(url, {
+    method: request.method,
+    headers: assetHeaders,
+    redirect: 'manual',
+  }));
+  if (markdown.status !== 200) {
+    await markdown.body?.cancel();
+    return { fallback: html };
+  }
+
+  await html.body?.cancel();
+  return { markdown: withMarkdownHeaders(markdown) };
 }
 
 export default {
@@ -53,32 +90,9 @@ export default {
 
     // Markdown is an opt-in representation; HTML and static assets are the default.
     if (negotiable && wantsMarkdown(request.headers.get('Accept') || '')) {
-      // Check the original URL first, preserving asset routing, redirects and 404s.
-      // Conditional and range headers for one representation must not select another.
-      const assetHeaders = new Headers(request.headers);
-      for (const name of ['If-Match', 'If-None-Match', 'If-Modified-Since',
-        'If-Unmodified-Since', 'If-Range', 'Range']) assetHeaders.delete(name);
-      assetHeaders.set('Accept', 'text/html');
-      response = await env.ASSETS.fetch(new Request(request, {
-        headers: assetHeaders,
-        redirect: 'manual',
-      }));
-
-      if (response.status === 200 && response.headers.get('Content-Type')?.toLowerCase().startsWith('text/html')) {
-        url.pathname = markdownPath(url.pathname);
-        url.search = '';
-        assetHeaders.set('Accept', 'text/markdown');
-        const markdown = await env.ASSETS.fetch(new Request(url, {
-          method: request.method,
-          headers: assetHeaders,
-          redirect: 'manual',
-        }));
-        if (markdown.status === 200) {
-          await response.body?.cancel();
-          return withVary(markdown, true);
-        }
-        await markdown.body?.cancel();
-      }
+      const { markdown, fallback } = await tryMarkdownResponse(request, env);
+      if (markdown) return markdown;
+      response = fallback;
     }
 
     // Reuse the original response if Markdown was unavailable.
