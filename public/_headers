@@ -1,3 +1,6 @@
+/
+  Link: </llms.txt>; rel="describedby"; type="text/plain"
+
 # Keep the HTTP policy consistent with robots.txt.
 /*
   Content-Signal: ai-train=no, search=yes, ai-input=yes
