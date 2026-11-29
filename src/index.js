@@ -31,11 +31,15 @@ function withVary(response) {
 }
 
 function withMarkdownHeaders(response) {
-  const result = withVary(response);
-  result.headers.set('Content-Type', 'text/markdown; charset=utf-8');
+  const headers = new Headers(response.headers);
+  headers.set('Content-Type', 'text/markdown; charset=utf-8');
   // Do not let shared caches reuse a Markdown representation as HTML.
-  result.headers.set('Cache-Control', 'no-store');
-  return result;
+  headers.set('Cache-Control', 'no-store');
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
 }
 
 function markdownPath(pathname) {
@@ -76,7 +80,7 @@ async function tryMarkdownResponse(request, env) {
   }
 
   await html.body?.cancel();
-  return { markdown: withMarkdownHeaders(markdown) };
+  return { markdown: withMarkdownHeaders(withVary(markdown)) };
 }
 
 export default {
