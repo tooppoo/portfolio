@@ -23,14 +23,14 @@
 		"@astrojs/mdx": "8.1.6",
 		"@astrojs/sitemap": "3.7.3",
 		"@astrojs/solid-js": "^7.0.0",
-		"astro": "7.4.13",
+		"astro": "7.4.14",
 		"solid-js": "^1.9.20"
 	},
 	"devDependencies": {
 		"@tailwindcss/typography": "0.5.19",
 		"@tailwindcss/vite": "4.3.5",
 		"@mixmark-io/domino": "2.2.0",
-		"@types/node": "24.10.8",
+		"@types/node": "24.19.4",
 		"markdownlint-cli2": "0.24.2",
 		"markdownlint-cli2-formatter-pretty": "0.0.9",
 		"sharp": "0.35.5",

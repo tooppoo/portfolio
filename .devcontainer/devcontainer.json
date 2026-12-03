@@ -1,6 +1,6 @@
 {
   "name": "NodeJS + TS",
-  "image": "node:26.13.1-bookworm",
+  "image": "node:24.22.3-bookworm",
   "features": {
     "ghcr.io/devcontainers/features/common-utils:2": {
       "username": "node",
