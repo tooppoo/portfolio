@@ -27,7 +27,7 @@ const sortedArticles = allArticles.sort(
 
 // Prepare articles data for SolidJS component
 const articlesData = sortedArticles.map(article => ({
-  slug: article.slug,
+  slug: article.id,
   title: article.data.title,
   description: article.data.description,
   publishDate: article.data.publishDate.toISOString(),
