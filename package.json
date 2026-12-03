@@ -24,7 +24,7 @@
 		"@astrojs/sitemap": "3.7.3",
 		"@astrojs/solid-js": "^7.0.0",
 		"astro": "7.4.13",
-		"solid-js": "^1.9.10"
+		"solid-js": "^1.9.20"
 	},
 	"devDependencies": {
 		"@tailwindcss/typography": "0.5.19",
@@ -37,7 +37,7 @@
 		"tailwindcss": "4.3.5",
 		"turndown": "7.2.4",
 		"turndown-plugin-gfm": "1.0.2",
-		"wrangler": "4.59.1"
+		"wrangler": "4.169.1"
 	},
 	"license": "CC-BY-ND-4.0"
 }
