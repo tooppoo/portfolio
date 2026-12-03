@@ -1,0 +1,45 @@
+name: Temporary pending dependency verification
+on:
+  push:
+    branches:
+      - chore/pending-approval-batch-2026-12-03
+    paths:
+      - .github/workflows/temporary-pending-lockfile.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version-file: .node-version
+      - name: Recreate lockfile
+        run: |
+          npm install --global pnpm@12.26.0
+          node --version
+          pnpm --version
+          rm pnpm-lock.yaml
+          pnpm install --lockfile-only --no-frozen-lockfile --ignore-scripts
+          git hash-object pnpm-lock.yaml
+          sha256sum pnpm-lock.yaml
+          base64 -w 1000 pnpm-lock.yaml | sed 's/^/LOCK:/'
+      - name: Install, test, build
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm test
+          pnpm build
+      - name: Check versions and audit
+        if: always()
+        run: |
+          pnpm list --depth 0
+          pnpm why postcss-selector-parser
+          pnpm audit
+      - name: Check container image availability
+        if: always()
+        run: |
+          docker manifest inspect node:26.14.0-bookworm >/dev/null
