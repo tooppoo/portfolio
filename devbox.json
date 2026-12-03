@@ -1,12 +1,18 @@
 {
   "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.16.0/.schema/devbox.schema.json",
-  "packages": [
-    "pnpm@10.26.1",
-    "nodejs@24.12.0"
-  ],
+  "packages": {
+    "github:NixOS/nixpkgs/478c8314389ef60a6286b825d8ab363ab62f73bd#nodejs_24": {
+      "disable_plugin": true
+    },
+    "github:NixOS/nixpkgs/478c8314389ef60a6286b825d8ab363ab62f73bd#corepack": {
+      "disable_plugin": true
+    }
+  },
   "shell": {
     "init_hook": [
-      "echo 'Welcome to devbox!' > /dev/null"
+      "mkdir -p \"$DEVBOX_PROJECT_ROOT/.devbox/corepack-bin\"",
+      "corepack enable pnpm --install-directory \"$DEVBOX_PROJECT_ROOT/.devbox/corepack-bin\"",
+      "export PATH=\"$DEVBOX_PROJECT_ROOT/.devbox/corepack-bin:$PATH\""
     ],
     "scripts": {
       "test": [
