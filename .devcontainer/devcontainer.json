@@ -30,7 +30,6 @@
         "esbenp.prettier-vscode",
         "ms-vscode.vscode-typescript-next",
         "github.vscode-github-actions",
-        "openai.chatgpt",
         "streetsidesoftware.code-spell-checker",
         "eamodio.gitlens",
         "docker.docker",
@@ -46,11 +45,9 @@
         "vscodevim.vim",
         "redhat.vscode-yaml",
         "Vue.volar",
-        "Anthropic.claude-code",
         "jebbs.plantuml",
         "astro-build.astro-vscode",
-        "unifiedjs.vscode-mdx",
-        "anthropic.claude-code"
+        "unifiedjs.vscode-mdx"
       ],
       "settings": {
         "typescript.tsdk": "node_modules/typescript/lib",
