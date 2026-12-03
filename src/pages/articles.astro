@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
-import ArticleSearch from '../components/search/ArticleSearch';
+import ArticleSearch from '../components/search/article-search.astro';
 
 // Get all articles from all collections
 const armoredcoreArticles = await getCollection('armoredcore');
@@ -55,8 +55,7 @@ const pageDescription = 'ゲーム、技術、哲学に関する記事一覧。�
       </p>
     </header>
 
-    <!-- Article Search with SolidJS -->
-    <ArticleSearch articles={articlesData} client:load />
+    <ArticleSearch articles={articlesData} />
 
     <!-- Back to Home -->
     <div class="text-center pt-8">

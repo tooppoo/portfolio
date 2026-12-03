@@ -1,0 +1,199 @@
+---
+interface Article {
+  slug: string;
+  title: string;
+  description: string;
+  publishDate: string;
+  category: string;
+  tags: string[];
+}
+
+interface Props {
+  articles: Article[];
+}
+
+const { articles } = Astro.props;
+const categories = [...new Set(articles.map((article) => article.category))];
+const filters = [
+  { category: '', label: 'すべて' },
+  ...categories.map((category) => ({ category, label: category })),
+];
+---
+
+<div class="space-y-8" data-article-search>
+  <section class="max-w-2xl mx-auto">
+    <div class="relative">
+      <input
+        type="text"
+        placeholder="タイトルやタグで検索..."
+        aria-label="タイトルやタグで検索"
+        class="w-full px-6 py-4 pl-14 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-400 focus:outline-hidden focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 transition-all"
+        data-search-query
+      />
+      <svg
+        class="absolute left-5 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+        />
+      </svg>
+      <button
+        type="button"
+        class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white transition-colors"
+        aria-label="検索をクリア"
+        data-clear-search
+        hidden
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M6 18L18 6M6 6l12 12"
+          />
+        </svg>
+      </button>
+    </div>
+    <div class="empty:hidden mt-2 text-sm text-gray-400 text-center" role="status" data-search-count></div>
+  </section>
+
+  <section class="flex flex-wrap gap-3 justify-center">
+    {filters.map(({ category, label }) => (
+      <button
+        type="button"
+        data-category-filter={category}
+        aria-pressed={category === ''}
+        class="px-6 py-3 rounded-lg transition-all duration-300 font-medium tracking-wide uppercase text-sm border aria-pressed:bg-linear-to-br/srgb aria-pressed:from-cyan-500 aria-pressed:to-cyan-600 aria-pressed:text-white aria-pressed:border-cyan-500 aria-pressed:shadow-lg aria-pressed:shadow-cyan-500/25 aria-[pressed=false]:bg-gray-900 aria-[pressed=false]:text-gray-400 aria-[pressed=false]:border-gray-800 aria-[pressed=false]:hover:bg-gray-800 aria-[pressed=false]:hover:text-gray-300 aria-[pressed=false]:hover:border-gray-700"
+      >
+        {label}
+      </button>
+    ))}
+  </section>
+
+  <section class="space-y-8">
+    <p class="text-center py-12 text-gray-400 text-lg" data-no-articles hidden={articles.length > 0}>{articles.length === 0 ? '該当する記事がありません。' : ''}</p>
+    <div class="grid gap-8 md:gap-12" data-article-list>
+      {articles.map((article) => (
+        <article
+          class="group border border-gray-800 rounded-lg p-6 hover:border-cyan-500/50 transition-all duration-300 hover:shadow-lg hover:shadow-cyan-500/10 bg-linear-to-br/srgb from-gray-800/80 to-gray-900/80"
+          data-article-category={article.category}
+        >
+          <div class="space-y-4">
+            <div class="space-y-2">
+              <div class="flex flex-wrap gap-2 items-center text-sm">
+                <span class="px-3 py-1 bg-cyan-500/20 text-cyan-300 rounded-full font-medium">
+                  {article.category}
+                </span>
+                <time datetime={article.publishDate} class="text-gray-400">
+                  {new Date(article.publishDate).toLocaleDateString('ja-JP', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric',
+                  })}
+                </time>
+              </div>
+              <h2 class="text-2xl font-semibold text-white group-hover:text-cyan-400 transition-colors">
+                <a href={'/articles/' + article.slug} class="hover:no-underline" data-search-term={article.title}>
+                  {article.title}
+                </a>
+              </h2>
+            </div>
+            <p class="text-gray-300 text-lg leading-relaxed">
+              {article.description}
+            </p>
+            {article.tags.length > 0 && (
+              <div class="flex flex-wrap gap-2">
+                {article.tags.map((tag) => (
+                  <span class="px-2 py-1 text-sm bg-gray-800 text-gray-300 rounded-sm border border-gray-700" data-search-term={tag}>
+                    #{tag}
+                  </span>
+                ))}
+              </div>
+            )}
+            <div class="pt-2">
+              <a
+                href={'/articles/' + article.slug}
+                class="inline-flex items-center text-cyan-400 hover:text-cyan-300 font-medium transition-colors group"
+              >
+                記事を読む
+                <svg
+                  class="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</div>
+
+<script>
+  for (const search of document.querySelectorAll('[data-article-search]')) {
+    const input = search.querySelector('[data-search-query]');
+    const clear = search.querySelector('[data-clear-search]');
+    const count = search.querySelector('[data-search-count]');
+    const empty = search.querySelector('[data-no-articles]');
+    const list = search.querySelector('[data-article-list]');
+    if (!(input instanceof HTMLInputElement) || !(clear instanceof HTMLButtonElement)
+      || !(count instanceof HTMLElement) || !(empty instanceof HTMLElement) || !(list instanceof HTMLElement)) {
+      continue;
+    }
+
+    const buttons = Array.from(search.querySelectorAll<HTMLButtonElement>('button[data-category-filter]'));
+    const articles = Array.from(list.querySelectorAll<HTMLElement>('article[data-article-category]'), (article) => ({
+      element: article,
+      category: article.dataset.articleCategory,
+      terms: Array.from(article.querySelectorAll('[data-search-term]'), (term) =>
+        (term.getAttribute('data-search-term') ?? '').toLowerCase()),
+    }));
+    let category = '';
+
+    const filterArticles = () => {
+      const query = input.value.toLowerCase().trim();
+      let visibleCount = 0;
+      for (const article of articles) {
+        const matchesCategory = category === '' || article.category === category;
+        const matchesQuery = query === '' || article.terms.some((term) => term.includes(query));
+        const visible = matchesCategory && matchesQuery;
+        article.element.hidden = !visible;
+        if (visible) visibleCount++;
+      }
+
+      clear.hidden = input.value === '';
+      count.textContent = input.value === '' ? '' : visibleCount + '件の記事が見つかりました';
+      empty.textContent = visibleCount === 0 ? '該当する記事がありません。' : '';
+      empty.hidden = visibleCount !== 0;
+    };
+
+    input.addEventListener('input', filterArticles);
+    clear.addEventListener('click', () => {
+      input.value = '';
+      filterArticles();
+      input.focus();
+    });
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        category = button.dataset.categoryFilter ?? '';
+        for (const filter of buttons) {
+          filter.setAttribute('aria-pressed', String(filter === button));
+        }
+        filterArticles();
+      });
+    }
+    filterArticles();
+  }
+</script>
