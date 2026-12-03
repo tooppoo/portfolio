@@ -1,10 +1,10 @@
 {
   "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.16.0/.schema/devbox.schema.json",
   "packages": {
-    "github:NixOS/nixpkgs/478c8314389ef60a6286b825d8ab363ab62f73bd#nodejs_24": {
+    "github:NixOS/nixpkgs/4d7a7bffffe7f5d463c94cecfdf3924d71ab3172#nodejs_26": {
       "disable_plugin": true
     },
-    "github:NixOS/nixpkgs/478c8314389ef60a6286b825d8ab363ab62f73bd#corepack": {
+    "github:NixOS/nixpkgs/4d7a7bffffe7f5d463c94cecfdf3924d71ab3172#corepack": {
       "disable_plugin": true
     }
   },
