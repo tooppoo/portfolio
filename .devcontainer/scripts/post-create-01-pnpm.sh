@@ -12,4 +12,4 @@ source ~/.profile
 PNPM_VERSION=$(node -p "require('./package.json').packageManager.split('@')[1]")
 
 npm i -g "pnpm@${PNPM_VERSION}"
-yes | pnpm install --frozen-lockfile
+pnpm install --frozen-lockfile --yes
