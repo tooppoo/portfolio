@@ -7,6 +7,15 @@ export default {
   theme: {
     extend: {
       colors: {
+        cyan: {
+          300: '#67e8f9',
+          400: '#22d3ee',
+          500: '#06b6d4',
+          600: '#0891b2',
+        },
+        blue: {
+          500: '#3b82f6',
+        },
         primary: {
           50: '#f0fdff',
           100: '#ccfbff',

@@ -85,7 +85,7 @@ const twitterShareUrl = `https://twitter.com/intent/tweet?text=${encodeURICompon
           tags && tags.length > 0 && (
             <div class="flex flex-wrap gap-2 justify-center">
               {tags.map((tag) => (
-                <span class="px-2 py-1 text-sm bg-gray-800 text-gray-300 rounded border border-gray-700">
+                <span class="px-2 py-1 text-sm bg-gray-800 text-gray-300 rounded-sm border border-gray-700">
                   #{tag}
                 </span>
               ))}
@@ -96,7 +96,7 @@ const twitterShareUrl = `https://twitter.com/intent/tweet?text=${encodeURICompon
 
       <!-- Article Title -->
       <h1
-        class="text-4xl md:text-5xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent leading-tight"
+        class="text-4xl md:text-5xl font-bold bg-linear-to-r/srgb from-cyan-400 to-blue-500 bg-clip-text text-transparent leading-tight"
       >
         {title}
       </h1>
