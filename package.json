@@ -27,8 +27,8 @@
 		"solid-js": "^1.9.10"
 	},
 	"devDependencies": {
-		"@astrojs/tailwind": "6.0.2",
 		"@tailwindcss/typography": "0.5.19",
+		"@tailwindcss/vite": "4.3.5",
 		"@mixmark-io/domino": "2.2.0",
 		"@types/node": "24.10.8",
 		"markdownlint-cli2": "0.20.0",

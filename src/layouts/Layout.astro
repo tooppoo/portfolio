@@ -1,5 +1,6 @@
 ---
 import GoogleAnalytics from "../components/google/GoogleAnalytics.astro";
+import "../styles/global.css";
 
 export interface Props {
   title?: string;
@@ -301,7 +302,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
           <!-- Mobile Menu Button -->
           <button
             id="mobile-menu-button"
-            class="md:hidden text-gray-300 hover:text-white transition-colors"
+            class="md:hidden cursor-pointer text-gray-300 hover:text-white transition-colors"
             aria-label="Toggle menu"
           >
             <svg
@@ -397,7 +398,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
         >
           <p class="mb-3">&copy; 2025 Philomagi. All rights reserved.</p>
 
-          <div class="w-3xs">
+          <div>
             <script
               is:inline
               type="text/javascript"

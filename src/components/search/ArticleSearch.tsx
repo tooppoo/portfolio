@@ -60,7 +60,7 @@ export default function ArticleSearch(props: Props) {
             placeholder="タイトルやタグで検索..."
             value={searchQuery()}
             onInput={(e) => setSearchQuery(e.currentTarget.value)}
-            class="w-full px-6 py-4 pl-14 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 transition-all"
+            class="w-full px-6 py-4 pl-14 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-400 focus:outline-hidden focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 transition-all"
           />
           <svg
             class="absolute left-5 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400"
@@ -105,7 +105,7 @@ export default function ArticleSearch(props: Props) {
           onClick={() => setSelectedCategory("all")}
           class={`px-6 py-3 rounded-lg transition-all duration-300 font-medium tracking-wide uppercase text-sm ${
             selectedCategory() === "all"
-              ? "bg-gradient-to-br from-cyan-500 to-cyan-600 text-white border border-cyan-500 shadow-lg shadow-cyan-500/25"
+              ? "bg-linear-to-br/srgb from-cyan-500 to-cyan-600 text-white border border-cyan-500 shadow-lg shadow-cyan-500/25"
               : "bg-gray-900 text-gray-400 border border-gray-800 hover:bg-gray-800 hover:text-gray-300 hover:border-gray-700"
           }`}
         >
@@ -117,7 +117,7 @@ export default function ArticleSearch(props: Props) {
               onClick={() => setSelectedCategory(category)}
               class={`px-6 py-3 rounded-lg transition-all duration-300 font-medium tracking-wide uppercase text-sm ${
                 selectedCategory() === category
-                  ? "bg-gradient-to-br from-cyan-500 to-cyan-600 text-white border border-cyan-500 shadow-lg shadow-cyan-500/25"
+                  ? "bg-linear-to-br/srgb from-cyan-500 to-cyan-600 text-white border border-cyan-500 shadow-lg shadow-cyan-500/25"
                   : "bg-gray-900 text-gray-400 border border-gray-800 hover:bg-gray-800 hover:text-gray-300 hover:border-gray-700"
               }`}
             >
@@ -137,7 +137,7 @@ export default function ArticleSearch(props: Props) {
           <div class="grid gap-8 md:gap-12">
             <For each={filteredArticles()}>
               {(article) => (
-                <article class="group border border-gray-800 rounded-lg p-6 hover:border-cyan-500/50 transition-all duration-300 hover:shadow-lg hover:shadow-cyan-500/10 bg-gradient-to-br from-gray-800/80 to-gray-900/80 hover:from-gray-800/90 hover:to-gray-900/90">
+                <article class="group border border-gray-800 rounded-lg p-6 hover:border-cyan-500/50 transition-all duration-300 hover:shadow-lg hover:shadow-cyan-500/10 bg-linear-to-br/srgb from-gray-800/80 to-gray-900/80 hover:from-gray-800/90 hover:to-gray-900/90">
                   <div class="space-y-4">
                     {/* Article Header */}
                     <div class="space-y-2">
@@ -174,7 +174,7 @@ export default function ArticleSearch(props: Props) {
                       <div class="flex flex-wrap gap-2">
                         <For each={article.tags}>
                           {(tag) => (
-                            <span class="px-2 py-1 text-sm bg-gray-800 text-gray-300 rounded border border-gray-700">
+                            <span class="px-2 py-1 text-sm bg-gray-800 text-gray-300 rounded-sm border border-gray-700">
                               #{tag}
                             </span>
                           )}
