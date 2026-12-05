@@ -31,7 +31,7 @@
 		"@tailwindcss/typography": "0.5.20",
 		"@tailwindcss/vite": "4.3.5",
 		"@mixmark-io/domino": "2.2.0",
-		"@types/node": "24.19.4",
+		"@types/node": "26.6.11",
 		"markdownlint-cli2": "0.24.2",
 		"markdownlint-cli2-formatter-pretty": "0.0.10",
 		"sharp": "0.35.6",
