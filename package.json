@@ -8,7 +8,7 @@
 		"email": "tooppoo56@gmail.com",
 		"url": "https://philomagi.dev"
 	},
-	"packageManager": "pnpm@12.26.0",
+	"packageManager": "pnpm@12.28.0",
 	"scripts": {
 		"dev": "astro dev --host 0.0.0.0",
 		"build": "astro build",
@@ -30,7 +30,7 @@
 	"devDependencies": {
 		"@tailwindcss/typography": "0.5.20",
 		"@tailwindcss/vite": "4.3.5",
-		"@mixmark-io/domino": "2.2.0",
+		"@mixmark-io/domino": "2.3.0",
 		"@types/node": "26.6.11",
 		"markdownlint-cli2": "0.24.2",
 		"markdownlint-cli2-formatter-pretty": "0.0.10",
@@ -38,7 +38,7 @@
 		"tailwindcss": "4.3.5",
 		"turndown": "7.2.5",
 		"turndown-plugin-gfm": "1.0.2",
-		"wrangler": "4.171.0"
+		"wrangler": "4.171.1"
 	},
 	"license": "CC-BY-ND-4.0"
 }
